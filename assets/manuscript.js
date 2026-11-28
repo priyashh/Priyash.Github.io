@@ -35,8 +35,8 @@ function saveCurrent(){project.paperSections=project.paperSections||{};project.p
 function bindEdit(){document.querySelectorAll("[data-edit-section]").forEach(b=>b.onclick=()=>open(b.dataset.editSection));}
 $("#startManuscript").onclick=()=>open();$("#closeManuscript").onclick=()=>editor.classList.remove("open");$("#saveCloseManuscript").onclick=()=>{saveCurrent();editor.classList.remove("open");section.scrollIntoView({behavior:"smooth"});};
 select.onchange=load;form.onsubmit=e=>{e.preventDefault();saveCurrent();};
-document.querySelectorAll("[data-cmd]").forEach(b=>b.onclick=()=>{surface.focus();document.execCommand(b.dataset.cmd,false,b.dataset.value||null);});
-document.querySelectorAll("[data-block]").forEach(b=>b.onclick=()=>{surface.focus();document.execCommand("formatBlock",false,b.dataset.block);});
+document.querySelectorAll("#manuscriptToolbar [data-cmd]").forEach(b=>b.onclick=()=>{surface.focus();document.execCommand(b.dataset.cmd,false,b.dataset.value||null);});
+document.querySelectorAll("#manuscriptToolbar [data-block]").forEach(b=>b.onclick=()=>{surface.focus();document.execCommand("formatBlock",false,b.dataset.block);});
 $("#manuscriptLink").onclick=()=>{const u=prompt("Paste a full https:// link");if(u&&/^https?:\/\//i.test(u)){surface.focus();document.execCommand("createLink",false,u);}};
 $("#manuscriptTable").onclick=()=>{surface.focus();document.execCommand("insertHTML",false,"<table><tbody><tr><th>Heading</th><th>Heading</th></tr><tr><td>Text</td><td>Text</td></tr></tbody></table><p></p>");};
 $("#manuscriptClear").onclick=()=>{surface.focus();document.execCommand("removeFormat");document.execCommand("formatBlock",false,"p");};
