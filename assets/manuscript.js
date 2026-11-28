@@ -11,7 +11,7 @@ const sections=[["abstract","Abstract"],["introduction","1. Introduction"],["lit
 function clean(html){
  const doc=new DOMParser().parseFromString(String(html||""),"text/html");
  const allowed=["P","BR","H2","H3","H4","UL","OL","LI","BLOCKQUOTE","STRONG","B","EM","I","U","A","TABLE","THEAD","TBODY","TR","TH","TD","HR","FONT"];
- const walk=n=>[...n.children].forEach(el=>{if(!allowed.includes(el.tagName)){el.replaceWith(...el.childNodes);return;}[...el.attributes].forEach(a=>{if(el.tagName==="A"&&a.name==="href"&&/^https?:\/\//i.test(a.value))return;el.removeAttribute(a.name);});walk(el);});
+ const walk=n=>[...n.children].forEach(el=>{if(!allowed.includes(el.tagName)){el.replaceWith(...el.childNodes);return;}[...el.attributes].forEach(a=>{if(el.tagName==="A"&&a.name==="href"&&/^https?:\/\//i.test(a.value))return;if(el.tagName==="FONT"&&a.name==="face"&&["Arial","Georgia","Times New Roman","Verdana","Trebuchet MS","Courier New","Garamond","Palatino","Inter","Roboto","Lora","Merriweather","Source Sans 3"].includes(a.value))return;if(el.tagName==="FONT"&&a.name==="size"&&/^[1-7]$/.test(a.value))return;el.removeAttribute(a.name);});walk(el);});
  walk(doc.body);return doc.body.innerHTML;
 }
 function renderSections(){
