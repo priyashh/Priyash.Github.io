@@ -1,25 +1,46 @@
 # Priyash — Research Portfolio
 
-A responsive academic research portfolio for Priyash Vasava. Built as a lightweight static site for GitHub Pages; no build step or external backend is required.
+A lightweight academic research portfolio published with GitHub Pages.
 
-## Publish with GitHub Pages
-1. Open repository **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch **main** and folder **/(root)**, then Save.
-4. GitHub Pages will publish the site at the repository URL.
+## Website sections
+- **Home** — introduction and selected work
+- **Research** — project directory and individual project records
+- **Journal** — chronological research activity feed with project filters
+- **Project pages** — research question, motivation, methods, evidence, limitations, outputs and a dated project timeline
+- **Papers & outputs** — working papers, literature reviews, datasets, code and downloadable files when released
+- **Profile** — education, research interests, methods and contact links
 
-## Structure
-- `index.html` — page structure and content sections
-- `assets/style.css` — visual system and responsive layout
-- `assets/app.js` — project data, project detail views and journal filtering
+## How research updates are maintained
+Priyash does not need to edit code. Send the assistant a note in ordinary language with:
+1. Which project it belongs to
+2. The date (and time, if known)
+3. What was done, decided, read, tested or discovered
+4. Any source, dataset, paper or repository link that should be attached
 
-## Updating research
-Project information and journal notes are currently stored in the `projects` array in `assets/app.js`. Add new journal entries to the relevant project's `updates` list. Dates use YYYY-MM-DD.
+The assistant can then add the entry to the project's journal and chronological feed, update the project record, and connect any new output. If the exact time was not recorded, the entry will show its date without inventing a time.
+
+## Adding a paper or PDF
+When a paper is ready to share, provide the final PDF and its project name. It can be placed in the repository under `papers/`, embedded for browser reading, and linked for download from both the papers library and the project's journal timeline. Drafts and works in progress must remain clearly labelled.
+
+## Technical structure
+- `index.html` — homepage
+- `research.html` — project directory
+- `project.html?id=<project-id>` — individual project record and timeline
+- `journal.html` — global journal and project filters
+- `papers.html` — research outputs library
+- `assets/data.js` — single source of truth for projects and journal entries
+- `assets/app.js` — homepage interactions
+- `assets/pages.js` — dedicated page rendering
+- `assets/style.css` — design system and responsive layout
+- `.github/workflows/pages.yml` — automatic GitHub Pages deployment
+
+## Publishing
+Changes pushed to the `main` branch trigger the GitHub Pages deployment workflow automatically.
 
 ## Content integrity
-This first prototype uses clearly provisional project descriptions and sample journal entries based on the current portfolio brief. Review and replace any entry that does not accurately reflect the research record before treating it as a public statement. No publication, peer-review or completed-result claim is made.
+The initial project summaries and journal entries are prototype descriptions based on the current portfolio brief and resume. They are not claims of peer review, publication or completed findings. Priyash should review any research statement before it is represented as a final conclusion.
 
 ## Contact
-Email: priyashvasava@outlook.com
-GitHub: https://github.com/priyashh
+Email: priyashvasava@outlook.com  
+GitHub: https://github.com/priyashh  
 LinkedIn: https://linkedin.com/in/priyashvasava
