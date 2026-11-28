@@ -2,43 +2,43 @@
 
 A lightweight academic research portfolio published with GitHub Pages.
 
+## Current workflow
+The Research page starts empty. Create a project when a new line of inquiry begins. The Journal page accepts project-linked or general/unassigned notes, and an unassigned note can be associated with a project later using its project selector.
+
+## Important: local editor vs public website
+GitHub Pages is static. The project creator and journal editor save to the current browser's local storage; they do not write directly to GitHub or publish to other visitors. This avoids placing a private GitHub token in public website code.
+
+To publish:
+1. On the Journal page, choose **Export my entries**. The downloaded JSON includes projects and entries saved in that browser.
+2. Share that JSON file with the portfolio maintainer/assistant.
+3. The public data file `assets/published-data.js` is updated and committed to this repository.
+4. GitHub Actions deploys the public version automatically.
+
+Browser-local drafts remain private to that browser until exported. They are not synced across devices or browsers.
+
 ## Website sections
-- **Home** — introduction and selected work
-- **Research** — project directory and individual project records
-- **Journal** — chronological research activity feed with project filters
-- **Project pages** — research question, motivation, methods, evidence, limitations, outputs and a dated project timeline
-- **Papers & outputs** — working papers, literature reviews, datasets, code and downloadable files when released
+- **Home** — introduction, current projects and latest published journal entries
+- **Research** — create and view projects; empty-state links to the journal and work-in-progress section
+- **Journal** — write entries with date/time, optional project association, drafts, filters and JSON export
+- **Project pages** — project question, context, methods, evidence, limitations, outputs and associated timeline
+- **Papers & outputs** — empty until an actual paper or output is ready to share
 - **Profile** — education, research interests, methods and contact links
-
-## How research updates are maintained
-Priyash does not need to edit code. Send the assistant a note in ordinary language with:
-1. Which project it belongs to
-2. The date (and time, if known)
-3. What was done, decided, read, tested or discovered
-4. Any source, dataset, paper or repository link that should be attached
-
-The assistant can then add the entry to the project's journal and chronological feed, update the project record, and connect any new output. If the exact time was not recorded, the entry will show its date without inventing a time.
-
-## Adding a paper or PDF
-When a paper is ready to share, provide the final PDF and its project name. It can be placed in the repository under `papers/`, embedded for browser reading, and linked for download from both the papers library and the project's journal timeline. Drafts and works in progress must remain clearly labelled.
 
 ## Technical structure
 - `index.html` — homepage
-- `research.html` — project directory
+- `research.html` — project directory and project creator
+- `journal.html` — journal editor and chronological feed
 - `project.html?id=<project-id>` — individual project record and timeline
-- `journal.html` — global journal and project filters
-- `papers.html` — research outputs library
-- `assets/data.js` — single source of truth for projects and journal entries
+- `papers.html` / `paper.html` — output library and paper reader
+- `assets/published-data.js` — public, committed project and journal data
+- `assets/data.js` — merges published data with browser-local work
+- `assets/pages.js` — dedicated page rendering and editor behaviour
 - `assets/app.js` — homepage interactions
-- `assets/pages.js` — dedicated page rendering
-- `assets/style.css` — design system and responsive layout
+- `assets/style.css` — responsive design
 - `.github/workflows/pages.yml` — automatic GitHub Pages deployment
 
-## Publishing
-Changes pushed to the `main` branch trigger the GitHub Pages deployment workflow automatically.
-
 ## Content integrity
-The initial project summaries and journal entries are prototype descriptions based on the current portfolio brief and resume. They are not claims of peer review, publication or completed findings. Priyash should review any research statement before it is represented as a final conclusion.
+Do not describe a project as published, peer-reviewed or complete unless that is accurate. Drafts and works in progress must be labelled clearly.
 
 ## Contact
 Email: priyashvasava@outlook.com  
