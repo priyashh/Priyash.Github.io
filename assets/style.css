@@ -13,3 +13,4 @@
 
 .drafts-panel{max-width:900px;margin:0 auto 35px;padding:28px;background:#f0e8df;border:1px solid #e2d2c4}.drafts-panel h2{font:500 25px var(--serif);margin:10px 0 18px}.drafts-panel h2 span{font:10px var(--mono);color:var(--muted)}.draft-row{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-top:1px solid #dfd1c4}.draft-row strong{font:500 16px var(--serif)}.draft-row p{font-size:11px;line-height:1.6;color:var(--muted);margin:6px 0 0}.draft-row-actions{display:flex;gap:12px;align-items:center;white-space:nowrap}.text-button{background:none;border:0;border-bottom:1px solid var(--ink);padding:5px 0;font:10px var(--sans);cursor:pointer;color:var(--ink)}.text-button.danger{color:#a64e3d;border-color:#a64e3d}
 @media(max-width:620px){.draft-row{flex-direction:column}.draft-row-actions{justify-content:flex-start}}
+.local-save-note{font-size:11px;color:var(--muted);margin:15px 0 0;line-height:1.6}.project-card-link{cursor:pointer}
